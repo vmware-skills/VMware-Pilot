@@ -2,6 +2,18 @@
 
 # VMware-Pilot
 
+<!-- weekly-highlights:2026-12-07:start -->
+## This week — 7–13 December 2026
+
+Based on main and published releases at the time of this update.
+
+- Source-only catalogue/snapshot updates on main now record Monitor's 36 tools and Network Insight's nine beta reads: 352 companion tools in 14 skills, with 110 curated design entries.
+- No new Pilot package was released this week. Installing the existing release does not automatically include this new source metadata.
+- The compatibility suite passed; the catalogue does not certify appliance support, human approval or autonomous execution quality.
+
+See [release notes](RELEASE_NOTES.md) for details.
+<!-- weekly-highlights:2026-12-07:end -->
+
 <a id="readme-overview"></a>
 
 Coordinate multi-step VMware work without hiding the execution state.

@@ -2,6 +2,18 @@
 
 # VMware-Pilot
 
+<!-- weekly-highlights:2026-12-07:start -->
+## 本周更新 — 2026 年 12 月 7–13 日
+
+以下区分截至本次更新时的主线改动与已发布内容。
+
+- 主线仅更新目录与快照：记录 Monitor 的 36 个工具及 Network Insight 的九个 beta 只读工具；14 个伴生 skill 共 352 个工具，设计目录精选 110 项。
+- 本周未发布新的 Pilot 包，安装现有发布版不会自动取得这次主线元数据。
+- 兼容性测试通过；目录不证明真机支持、人工授权或自主执行质量。
+
+详见[发布说明](RELEASE_NOTES.md)。
+<!-- weekly-highlights:2026-12-07:end -->
+
 <a id="readme-overview"></a>
 
 编排多步骤 VMware 工作，并明确展示执行状态。
