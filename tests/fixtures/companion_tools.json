@@ -203,7 +203,9 @@
   },
   "create_vm": {
    "properties": [
+    "cluster",
     "cpu",
+    "datacenter",
     "datastore_name",
     "disk_gb",
     "folder_path",
@@ -305,6 +307,8 @@
   },
   "deploy_vm_from_ova": {
    "properties": [
+    "cluster",
+    "datacenter",
     "datastore_name",
     "folder_path",
     "network_name",
@@ -1550,6 +1554,7 @@
   },
   "list_violations": {
    "properties": [
+    "depth",
     "limit",
     "offset",
     "severity"
@@ -1746,6 +1751,14 @@
    ],
    "required": []
   },
+  "get_hyperarmor_deployment_summary": {
+   "properties": [
+    "target"
+   ],
+   "required": [
+    "target"
+   ]
+  },
   "get_license_status": {
    "properties": [
     "target"
@@ -1929,6 +1942,96 @@
     "target"
    ],
    "required": []
+  }
+ },
+ "network-insight": {
+  "get_network_application": {
+   "properties": [
+    "entity_id",
+    "target"
+   ],
+   "required": [
+    "entity_id"
+   ]
+  },
+  "get_network_application_flow_summary": {
+   "properties": [
+    "end_time",
+    "entity_id",
+    "limit",
+    "offset",
+    "start_time",
+    "target"
+   ],
+   "required": [
+    "entity_id"
+   ]
+  },
+  "get_network_flow": {
+   "properties": [
+    "entity_id",
+    "target"
+   ],
+   "required": [
+    "entity_id"
+   ]
+  },
+  "get_network_insight_api_version": {
+   "properties": [
+    "target"
+   ],
+   "required": []
+  },
+  "get_network_problem": {
+   "properties": [
+    "entity_id",
+    "target"
+   ],
+   "required": [
+    "entity_id"
+   ]
+  },
+  "list_network_applications": {
+   "properties": [
+    "cursor",
+    "limit",
+    "target"
+   ],
+   "required": []
+  },
+  "list_network_flows": {
+   "properties": [
+    "cursor",
+    "end_time",
+    "limit",
+    "start_time",
+    "target"
+   ],
+   "required": []
+  },
+  "list_network_problems": {
+   "properties": [
+    "cursor",
+    "end_time",
+    "event_status",
+    "limit",
+    "start_time",
+    "target"
+   ],
+   "required": []
+  },
+  "search_network_entities": {
+   "properties": [
+    "cursor",
+    "end_time",
+    "limit",
+    "query",
+    "start_time",
+    "target"
+   ],
+   "required": [
+    "query"
+   ]
   }
  },
  "nsx": {
