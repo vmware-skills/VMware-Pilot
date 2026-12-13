@@ -1042,6 +1042,22 @@ Tests: 75 → 96 passing (4 parallel_group + 7 investigate_alert + 10 review). M
 
 # VMware Pilot — Release Notes
 
+<!-- weekly-highlights:2026-12-07:start -->
+## This week — 7–13 December 2026
+
+Based on main and published releases at the time of this update.
+
+- Source-only catalogue/snapshot updates on main now record Monitor's 36 tools and Network Insight's nine beta reads: 352 companion tools in 14 skills, with 110 curated design entries.
+- No new Pilot package was released this week. Installing the existing release does not automatically include this new source metadata.
+- The compatibility suite passed; the catalogue does not certify appliance support, human approval or autonomous execution quality.
+
+### 中文
+
+- 主线仅更新目录与快照：记录 Monitor 的 36 个工具及 Network Insight 的九个 beta 只读工具；14 个伴生 skill 共 352 个工具，设计目录精选 110 项。
+- 本周未发布新的 Pilot 包，安装现有发布版不会自动取得这次主线元数据。
+- 兼容性测试通过；目录不证明真机支持、人工授权或自主执行质量。
+<!-- weekly-highlights:2026-12-07:end -->
+
 ## v1.5.12 (2026-04-17)
 
 **Bug fix from code review by @yjs-2026**
