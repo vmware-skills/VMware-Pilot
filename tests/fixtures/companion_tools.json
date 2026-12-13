@@ -1752,6 +1752,19 @@
    ],
    "required": []
   },
+  "get_migration_assessment": {
+   "properties": [
+    "destination",
+    "include_details",
+    "limit",
+    "max_vms_per_wave",
+    "scope",
+    "scope_value",
+    "target",
+    "wave_limit"
+   ],
+   "required": []
+  },
   "get_ntp_status": {
    "properties": [
     "host_name",
@@ -1871,6 +1884,17 @@
   "list_esxi_hosts": {
    "properties": [
     "limit",
+    "target"
+   ],
+   "required": []
+  },
+  "list_migration_candidates": {
+   "properties": [
+    "limit",
+    "name_filter",
+    "readiness",
+    "scope",
+    "scope_value",
     "target"
    ],
    "required": []
