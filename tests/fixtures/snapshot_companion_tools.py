@@ -28,6 +28,7 @@ TIMEOUT = 180
 
 #: Skill name as templates spell it -> (repo directory, Python package).
 COMPANIONS = {
+    "network-insight": ("VMware-Network-Insight", "vmware_network_insight"),
     "aiops": ("VMware-AIops", "vmware_aiops"),
     "aria": ("VMware-Aria", "vmware_aria"),
     "avi": ("VMware-AVI", "vmware_avi"),

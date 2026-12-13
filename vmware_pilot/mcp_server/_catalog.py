@@ -6,6 +6,22 @@ Building-block reference surfaced by ``get_skill_catalog`` and ``design_workflow
 from __future__ import annotations
 
 SKILL_CATALOG = {
+    "network-insight": {
+        "description": "Development candidate: read-only on-prem Network Insight evidence; install locally, appliance validation pending",
+        "tools": {
+            "get_network_insight_api_version": {"risk": "low", "desc": "get network insight api version (read-only candidate)"},
+            "search_network_entities": {"risk": "low", "desc": "search network entities (read-only candidate)"},
+            "list_network_flows": {"risk": "low", "desc": "list network flows (read-only candidate)"},
+            "get_network_flow": {"risk": "low", "desc": "get network flow (read-only candidate)"},
+            "list_network_applications": {"risk": "low", "desc": "list network applications (read-only candidate)"},
+            "get_network_application": {"risk": "low", "desc": "get network application (read-only candidate)"},
+            "get_network_application_flow_summary": {"risk": "low", "desc": "get network application flow summary (read-only candidate)"},
+            "list_network_problems": {"risk": "low", "desc": "list network problems (read-only candidate)"},
+            "get_network_problem": {"risk": "low", "desc": "get network problem (read-only candidate)"},
+        },
+    },
+
+
     "aiops": {
         "description": "VM lifecycle, deployment, clusters, guest operations, alarm management",
         "tools": {
