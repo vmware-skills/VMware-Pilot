@@ -1,3 +1,5 @@
+> Source update: the companion snapshot includes the seven AIops 2.6.0 LCM tools (68 AIops / 359 companion tools). Real ESXi remediation acceptance remains pending; see the AIops release notes.
+
 <!-- mcp-name: io.github.vmware-skills/vmware-pilot -->
 
 # VMware-Pilot
@@ -7,7 +9,7 @@
 
 Based on main and published releases at the time of this update.
 
-- Source-only catalogue/snapshot updates on main now record Monitor's 36 tools and Network Insight's nine beta reads: 352 companion tools in 14 skills, with 110 curated design entries.
+- Source-only catalogue/snapshot updates on main now record Monitor's 36 tools and Network Insight's nine beta reads: 359 companion tools in 14 skills, with 110 curated design entries.
 - No new Pilot package was released this week. Installing the existing release does not automatically include this new source metadata.
 - The compatibility suite passed; the catalogue does not certify appliance support, human approval or autonomous execution quality.
 

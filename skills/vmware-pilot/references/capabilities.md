@@ -55,7 +55,7 @@ numbers matter here, and they are not the same thing:
 
 | Skill | Package | Skill tools | In design catalog | Domain |
 |-------|---------|:-----------:|:-----------------:|--------|
-| vmware-aiops | `vmware-aiops` | 61 | 19 | VM lifecycle, deployment, guest ops, clusters |
+| vmware-aiops | `vmware-aiops` | 68 | 19 | VM lifecycle, deployment, guest ops, clusters |
 | vmware-monitor | `vmware-monitor` | 36 | 6 | Read-only inventory, alarms, events |
 | vmware-nsx | `vmware-nsx-mgmt` | 33 | 8 | NSX segments, gateways, NAT, routing, IPAM |
 | vmware-nsx-security | `vmware-nsx-security` | 22 | 7 | DFW policies/rules, security groups, traceflow |
@@ -71,7 +71,7 @@ numbers matter here, and they are not the same thing:
 
 | vmware-network-insight | `vmware-network-insight` | 9 | 9 | Beta: traffic/application/problem evidence; appliance validation pending |
 
-**Totals**: 352 tools across the 14 companion skills; the design catalog covers 110 of them
+**Totals**: 359 tools across the 14 companion skills; the design catalog covers 110 of them
 across all 14. Pilot adds 13 orchestration tools of its own. The counts are checked against
 the companion snapshot by `tests/eval/regression/test_catalog_covers_the_family.py`.
 

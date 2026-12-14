@@ -1,3 +1,9 @@
+## Unreleased — AIops LCM companion snapshot
+
+Record seven AIops LCM tools while preserving Monitor 36 and Network Insight beta entries. No Pilot runtime release or real ESXi upgrade acceptance is claimed.
+
+中文：纳入七个 AIops LCM 工具，保留 Monitor 36 项及 Network Insight beta 条目；不代表 Pilot 新版本发布或真实升级验收。
+
 ## v2.5.0 — Explicit ClusterClass references in VKS deployment workflows
 
 Released 2026-11-09.
