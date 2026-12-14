@@ -1,3 +1,5 @@
+> Source update: the companion snapshot includes the seven AIops 2.6.0 LCM tools (68 AIops / 359 companion tools). Real ESXi remediation acceptance remains pending; see the AIops release notes.
+
 <!-- mcp-name: io.github.vmware-skills/vmware-pilot -->
 
 # VMware-Pilot

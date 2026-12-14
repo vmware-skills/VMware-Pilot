@@ -39,6 +39,21 @@
     "portgroup"
    ]
   },
+  "apply_esxi_upgrade": {
+   "properties": [
+    "accept_eula",
+    "cluster",
+    "confirm",
+    "draft_id",
+    "hosts",
+    "image_version",
+    "target"
+   ],
+   "required": [
+    "cluster",
+    "image_version"
+   ]
+  },
   "apply_vm_plan": {
    "properties": [
     "confirm",
@@ -201,6 +216,17 @@
     "vlan_id"
    ]
   },
+  "create_esxi_upgrade_draft": {
+   "properties": [
+    "cluster",
+    "image_version",
+    "target"
+   ],
+   "required": [
+    "cluster",
+    "image_version"
+   ]
+  },
   "create_vm": {
    "properties": [
     "cluster",
@@ -358,6 +384,16 @@
     "vm_name"
    ]
   },
+  "enable_lcm_image_mode": {
+   "properties": [
+    "cluster",
+    "confirm",
+    "target"
+   ],
+   "required": [
+    "cluster"
+   ]
+  },
   "get_access_info": {
    "properties": [
     "target",
@@ -389,6 +425,25 @@
     "top_n"
    ],
    "required": []
+  },
+  "get_esxi_upgrade_readiness": {
+   "properties": [
+    "cluster",
+    "image_version",
+    "target"
+   ],
+   "required": [
+    "cluster"
+   ]
+  },
+  "get_esxi_upgrade_status": {
+   "properties": [
+    "cluster",
+    "target"
+   ],
+   "required": [
+    "cluster"
+   ]
   },
   "get_vm_task_status": {
    "properties": [
@@ -452,6 +507,12 @@
     "host_name",
     "limit",
     "offset",
+    "target"
+   ],
+   "required": []
+  },
+  "list_lcm_base_images": {
+   "properties": [
     "target"
    ],
    "required": []
@@ -545,6 +606,19 @@
     "steps",
     "username",
     "vm_name"
+   ]
+  },
+  "push_esxi_upgrade_image": {
+   "properties": [
+    "cluster",
+    "confirm",
+    "hosts",
+    "image_version",
+    "target"
+   ],
+   "required": [
+    "cluster",
+    "image_version"
    ]
   },
   "reconfigure_vm": {

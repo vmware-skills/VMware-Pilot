@@ -1,3 +1,5 @@
+> 源码更新：伴生快照纳入 AIops 2.6.0 的七个 LCM 工具（AIops 68 项、伴生工具共 359 项）。真实 ESXi 升级执行尚待验收，详见 AIops 发布说明。
+
 <!-- mcp-name: io.github.vmware-skills/vmware-pilot -->
 
 # VMware-Pilot
