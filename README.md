@@ -55,6 +55,10 @@ For agent-host installation, use the [setup guide](https://github.com/vmware-ski
 
 Choose a model with the [shared model-fit workflow](https://github.com/vmware-skills/marketplace/blob/main/model-fit/RUNNER.md): compare the same tasks, review quality and safety, then select the smallest tested passing configuration per task group; this is not a production guarantee.
 
+### Local host-readiness preview (unreleased)
+
+The source checkout adds `uv run --locked vmware-pilot host-readiness --mode live_patch --facts-json '{}'`. It reports supplied claims, missing evidence and blockers, always with no execution steps or automatic fallback. [Parameters and example](skills/vmware-pilot/references/cli-reference.md#local-host-readiness-preview-unreleased).
+
 <a id="readme-safety-and-audit"></a>
 
 ## Know the boundaries

@@ -68,6 +68,53 @@ def version_cmd() -> None:
     typer.echo(f"vmware-pilot {__version__}")
 
 
+@app.command("host-readiness")
+@cli_local(
+    "previews supplied local host-remediation claims only; no connections or workflow writes"
+)
+def host_readiness_cmd(
+    mode: str | None = typer.Option(
+        None, help="Explicit live_patch or reboot_remediation; never selected automatically"
+    ),
+    facts_json: str = typer.Option(
+        "{}", help="Local normalized claims as a JSON object, not a vendor response"
+    ),
+) -> None:
+    """Preview missing/conflicting claims. Always non-executable, even with no blockers."""
+    import json
+    from vmware_pilot.host_readiness import preview_host_readiness
+
+    if len(facts_json) > 16384:
+        raise typer.BadParameter("Claims JSON is too large")
+
+    class _ObjectPairs(list):
+        pass
+
+    try:
+        pairs = json.loads(facts_json, object_pairs_hook=_ObjectPairs)
+        if not isinstance(pairs, _ObjectPairs):
+            raise typer.BadParameter("Claims must be a JSON object")
+        known = {
+            "live_patch_eligible",
+            "maintenance_required",
+            "reboot_required",
+            "back_in_time_compatible",
+        }
+        seen = set()
+        for key, _ in pairs:
+            if key in known and key in seen:
+                raise typer.BadParameter("Known claims must not be repeated")
+            seen.add(key)
+        claims = json.loads(facts_json)
+    except (ValueError, RecursionError):
+        raise typer.BadParameter("Claims must be valid JSON") from None
+    try:
+        result = preview_host_readiness(mode, claims)
+    except ValueError:
+        raise typer.BadParameter("Mode must be live_patch or reboot_remediation") from None
+    typer.echo(json.dumps(result))
+
+
 @app.command("mcp")
 @cli_local("starts the MCP server; its tools audit themselves")
 def mcp_cmd(

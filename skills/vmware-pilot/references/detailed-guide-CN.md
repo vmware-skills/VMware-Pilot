@@ -126,6 +126,31 @@ Pilot 会继续执行，并在该步骤结束前不响应其他调用；之后�
 
 ## 能力与工作流
 
+### 本地主机就绪预览（未发布）
+
+在源码 checkout 中运行：
+
+```sh
+uv run --locked vmware-pilot host-readiness --mode live_patch \
+  --facts-json '{"live_patch_eligible":true,"maintenance_required":false,"reboot_required":false,"back_in_time_compatible":true}'
+```
+
+`--mode` 可选 `live_patch` 或 `reboot_remediation`，省略时记录
+`mode_not_selected`。`--facts-json` 默认为 `{}`，接收最多 16,384 字符的 JSON
+对象。识别四项声明：`live_patch_eligible`、`maintenance_required`、
+`reboot_required`、`back_in_time_compatible`。只有 JSON 布尔值算作证据，缺失、
+null 或其它值会成为未知项，列入 `missing_evidence`。
+
+JSON 顶层重复的已知键会被拒绝，包括同值和转义后相同的键；未知字段忽略。
+无效 JSON、非对象输入和无效模式返回 CLI 用法错误。
+
+输出包含模式、归一化声明、证据缺口和阻断项。实时补丁要求已确认资格，且与需要
+重启冲突；Back In Time 不兼容的声明也会增加阻断项。数据来自调用者提供的声明，
+没有实时核查主机。即使无阻断，`executable` 仍为 `false`、`execution_steps`
+为空、`automatic_fallback` 为 `null`。命令不建立连接、不创建工作流。
+
+
+
 ### MCP 工具（13 个 — 4 读 / 9 写）
 
 | 工具 | 说明 |

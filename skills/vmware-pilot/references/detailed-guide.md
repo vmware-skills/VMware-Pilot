@@ -157,6 +157,9 @@ longest step. If a call does time out, Pilot carries on and answers nothing else
 
 ## Capabilities and Workflows
 
+The unreleased local `host-readiness` claims preview is documented in the
+[CLI reference](cli-reference.md#local-host-readiness-preview-unreleased).
+
 ### MCP Tools (13 — 4 read, 9 write)
 
 | Tool | Description |
