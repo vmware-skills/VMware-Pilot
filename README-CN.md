@@ -55,6 +55,10 @@ Agent 宿主安装见本模块的[配置指南](https://github.com/vmware-skills
 
 选模型可用[共享模型自测流程](https://github.com/vmware-skills/marketplace/blob/main/model-fit/RUNNER-CN.md)：统一任务、复核质量与安全，再按任务组选择最小已测通过配置；不代表生产质量保证。
 
+### 本地主机就绪预览（未发布）
+
+源码 checkout 新增 `uv run --locked vmware-pilot host-readiness --mode live_patch --facts-json '{}'`，报告输入声明、证据缺口和阻断项，始终不生成执行步骤或自动回退。[参数与示例](skills/vmware-pilot/references/detailed-guide-CN.md#本地主机就绪预览未发布)。
+
 <a id="readme-safety-and-audit"></a>
 
 ## 使用边界

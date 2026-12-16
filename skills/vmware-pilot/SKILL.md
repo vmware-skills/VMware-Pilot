@@ -243,16 +243,21 @@ steps:
 | Quick template listing | **MCP** | Call `list_workflows`; the CLI has no template commands |
 
 > Note: every workflow operation — design, plan, run, approve, rollback — is MCP-only.
-> The `vmware-pilot` CLI exists to launch the server and report its version, nothing more.
+> The CLI launches the server, reports its version and previews local host-readiness claims.
 > Other skills in the family (aiops, monitor, avi, etc.) offer full CLI and MCP modes.
 
 ## CLI Quick Reference
 
-The CLI is a launcher, not a second interface to workflows:
+Workflow operations use MCP. The unreleased `host-readiness` CLI previews supplied
+claims only; it returns missing evidence and blockers, always with `executable: false`,
+empty execution steps and no fallback. See [parameters](references/cli-reference.md#local-host-readiness-preview-unreleased).
+
+CLI commands:
 
 ```bash
 vmware-pilot mcp        # start the MCP server (stdio)
 vmware-pilot version    # print installed version
+vmware-pilot host-readiness --mode live_patch --facts-json '{}' # source preview
 vmware-pilot --help
 
 # Validate a custom workflow YAML before loading (runs pilot's own gate check,
