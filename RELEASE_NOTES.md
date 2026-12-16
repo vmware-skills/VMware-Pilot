@@ -1,3 +1,15 @@
+## Unreleased — shared MCP failure contract dependency
+
+Require vmware-policy >=1.26.0 and refresh its lock to 1.26.0. Failed MCP calls
+retain their text and transport verdict while exposing structuredContent.vmware_error
+with error and nullable hint. Successful business payloads and existing
+Policy/RBAC, confirmation and audit behavior retain their contracts. Other
+locked package versions are unchanged.
+
+中文：Policy 声明下限及锁提升至已发布1.26.0。失败 MCP 帧保留原文本和失败标记，
+新增统一 structuredContent.vmware_error（error、可空hint）；成功业务结果及既有
+Policy/RBAC、确认和审计契约保持，其它锁定包版本不变。
+
 ## Unreleased — AIops LCM companion snapshot
 
 Record seven AIops LCM tools while preserving Monitor 36 and Network Insight beta entries. No Pilot runtime release or real ESXi upgrade acceptance is claimed.
