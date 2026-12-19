@@ -978,6 +978,8 @@
   },
   "get_resource_metrics": {
    "properties": [
+    "begin_time_ms",
+    "end_time_ms",
     "hours",
     "interval_quantity",
     "interval_type",
