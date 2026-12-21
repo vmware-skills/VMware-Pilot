@@ -16,6 +16,8 @@ from pathlib import Path
 
 import pytest
 
+from tests._stdio_fixture import use_python_launcher
+
 from vmware_pilot import dispatcher as dispatcher_mod
 from vmware_pilot.dispatcher import DispatchRefusedError, StdioDispatcher, resolve_command
 from vmware_pilot.executor import WorkflowExecutor
@@ -72,6 +74,7 @@ def fake_bin(tmp_path, monkeypatch):
     script = bindir / "vmware-monitor-mcp"
     script.write_text(_FAKE_SERVER.format(python=sys.executable), encoding="utf-8")
     script.chmod(script.stat().st_mode | stat.S_IXUSR)
+    use_python_launcher(monkeypatch, script)
     log = tmp_path / "calls.jsonl"
     # Only the stand-in: a real skill installed on this machine must not answer.
     monkeypatch.setenv("PATH", str(bindir))

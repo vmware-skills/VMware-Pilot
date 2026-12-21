@@ -10,6 +10,8 @@ from typing import Any
 
 import pytest
 
+from tests._stdio_fixture import use_python_launcher
+
 from vmware_pilot import dispatcher as dispatcher_mod
 from vmware_pilot.dispatcher import DispatchRefusedError, StdioDispatcher
 from vmware_pilot.executor import StepEffectUnknownError, WorkflowExecutor
@@ -37,6 +39,7 @@ def _bin(tmp_path, monkeypatch, name: str, body: str) -> None:
     script = bindir / name
     script.write_text(body, encoding="utf-8")
     script.chmod(script.stat().st_mode | stat.S_IXUSR)
+    use_python_launcher(monkeypatch, script)
     monkeypatch.setenv("PATH", str(bindir))
     monkeypatch.setattr(dispatcher_mod, "_interpreter_bin", lambda: tmp_path / "nowhere")
 

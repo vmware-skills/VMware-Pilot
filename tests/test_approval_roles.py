@@ -162,6 +162,7 @@ def test_a_template_carries_its_author_into_workflows_made_from_it(monkeypatch, 
     from vmware_pilot.mcp_server._shared import _save_as_yaml
 
     monkeypatch.setenv("HOME", str(tmp_path))
+    monkeypatch.setenv("USERPROFILE", str(tmp_path))
     monkeypatch.setattr(custom_loader, "_WORKFLOWS_DIR", tmp_path / ".vmware" / "workflows")
     _save_as_yaml(
         "alices-check",
