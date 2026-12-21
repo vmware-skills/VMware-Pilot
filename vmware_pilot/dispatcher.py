@@ -91,17 +91,20 @@ def resolve_command(skill: Any) -> str:
             f"(known: {', '.join(sorted(family))})."
         )
     name = f"vmware-{bare}-mcp"
-    beside = _interpreter_bin() / name
-    if beside.is_file() and os.access(beside, os.X_OK):
-        return str(beside)
+    names = (name + ".exe", name) if sys.platform == "win32" else (name,)
+    for filename in names:
+        beside = _interpreter_bin() / filename
+        if beside.is_file() and os.access(beside, os.X_OK):
+            return str(beside)
     # Walk PATH ourselves: a relative entry (".") would resolve against the MCP
     # client's cwd, and shutil.which would stop at it before a real install.
     for entry in os.environ.get("PATH", "").split(os.pathsep):
         if not entry or not os.path.isabs(entry):
             continue
-        candidate = Path(entry) / name
-        if candidate.is_file() and os.access(candidate, os.X_OK):
-            return str(candidate)
+        for filename in names:
+            candidate = Path(entry) / filename
+            if candidate.is_file() and os.access(candidate, os.X_OK):
+                return str(candidate)
     raise DispatchRefusedError(
         f"{name} is not installed where Pilot can find it (next to {sys.executable} or on "
         f"PATH), so this step was not run. Install the skill (uv tool install vmware-{bare}) "

@@ -109,6 +109,10 @@ vmware-pilot mcp          # 启动 MCP server（stdio）
 （`vmware-<skill>-mcp`，需已安装）里执行每一步，因此该 skill 的策略规则、确认门和审计照常生效。审批点之后的步骤
 在 `approve` 之前不会执行，工作流可以走到 `completed`。
 
+查找顺序为Pilot解释器旁、PATH中各绝对目录。Windows在每个目录先查精确
+`vmware-<skill>-mcp.exe`，再查原有无扩展名入口；跳过相对PATH目录和PATHEXT中的
+.cmd/.bat等脚本变体，子进程启动不经过shell。
+
 ```json
 {"mcpServers": {"vmware-pilot": {"command": "vmware-pilot", "args": ["mcp", "--dispatch"]}}}
 ```

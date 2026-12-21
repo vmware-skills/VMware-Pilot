@@ -137,6 +137,11 @@ Add `--dispatch` (or set `VMWARE_PILOT_DISPATCH=stdio`) and pilot runs each step
 server (`vmware-<skill>-mcp`, which must be installed), so the skill's policy rules, confirmation gate and audit
 apply as usual. Nothing after an approval gate runs before `approve`, and workflows reach `completed`.
 
+Lookup checks beside Pilot’s interpreter before absolute PATH directories. On Windows,
+each directory is checked for the exact `vmware-<skill>-mcp.exe` name before the
+legacy extensionless name. Relative PATH entries and PATHEXT shell variants such
+as `.cmd`/`.bat` are skipped; child processes are started without a shell.
+
 ```json
 {"mcpServers": {"vmware-pilot": {"command": "vmware-pilot", "args": ["mcp", "--dispatch"]}}}
 ```
