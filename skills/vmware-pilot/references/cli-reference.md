@@ -47,12 +47,12 @@ is `null`. The command opens no connections and creates no workflow.
 
 ```bash
 # Recommended: installed entry point, never touches the network
-uv tool install vmware-pilot==2.5.1
+uv tool install vmware-pilot==2.6.0
 vmware-pilot mcp
 
 # Fallback: uvx re-resolves against PyPI each start and fails behind a
 # TLS-inspecting corporate proxy — set UV_NATIVE_TLS=true if you must use it
-uvx --from vmware-pilot==2.5.1 vmware-pilot-mcp
+uvx --from vmware-pilot==2.6.0 vmware-pilot-mcp
 ```
 
 The server runs on **stdio** transport and exposes 13 MCP tools (4 read, 9 write).
