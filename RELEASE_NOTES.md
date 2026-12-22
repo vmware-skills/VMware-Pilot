@@ -1,4 +1,12 @@
-## Unreleased — shared MCP failure contract dependency
+## v2.6.0 (2026-12-22) — Local readiness claims and Windows companion entries
+
+Add local supplied host-readiness claim previews, refresh companion snapshots and require Policy1.26 failure envelopes. Resolve exact Windows vmware-<skill>-mcp.exe entries next to the interpreter and in absolute PATH directories, preserving the whitelist, directory order, no-shell invocation and relative-PATH/recursive-Pilot refusals. Make home/stdio test fixtures portable.
+
+Validation: the functional candidate has698 local tests passed/15 deselected. Independently reviewed Windows10x64/Python3.12.16/PowerShell7.7.1 fixture installation and six entry/stdio cases passed; the fixed34-member installation matches the candidate. PowerShell5.1 and a complete fresh Windows pytest log remain untested. Remote companion backends and real LCM writes remain outside this acceptance. Version-candidate package QA is recorded separately.
+
+中文：新增本地输入的主机就绪claims预览、更新配套工具快照并依赖Policy1.26失败envelope。Windows解析解释器旁及绝对PATH目录的精确vmware-<skill>-mcp.exe，保留白名单、目录顺序、无shell调用及相对PATH/递归Pilot拒绝，并修复跨平台测试夹具。功能候选本地698通过/15排除；独立Windows10x64、Python3.12.16、PowerShell7.7.1夹具安装及六项入口/stdio用例通过，34安装成员匹配候选。PowerShell5.1与完整新Windows pytest日志未验，远程配套后端及真实LCM写入仍待验证；版本包QA另列。
+
+### Included — shared MCP failure contract dependency
 
 Require vmware-policy >=1.26.0 and refresh its lock to 1.26.0. Failed MCP calls
 retain their text and transport verdict while exposing structuredContent.vmware_error
@@ -10,7 +18,7 @@ locked package versions are unchanged.
 新增统一 structuredContent.vmware_error（error、可空hint）；成功业务结果及既有
 Policy/RBAC、确认和审计契约保持，其它锁定包版本不变。
 
-## Unreleased — AIops LCM companion snapshot
+### Included — AIops LCM companion snapshot
 
 Record seven AIops LCM tools while preserving Monitor 36 and Network Insight beta entries. No Pilot runtime release or real ESXi upgrade acceptance is claimed.
 

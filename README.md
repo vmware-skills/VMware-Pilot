@@ -43,13 +43,13 @@ Synthetic-data GIF; video includes redacted historical screenshots. [Download th
 Install the published CLI and inspect its commands:
 
 ```sh
-uv tool install vmware-pilot==2.5.1
+uv tool install vmware-pilot==2.6.0
 vmware-pilot --help
 ```
 
 Requires uv and Python >=3.10. Configure targets and credentials locally before remote queries. [Setup guide](https://github.com/vmware-skills/VMware-Pilot/blob/main/skills/vmware-pilot/references/setup-guide.md).
 
-One-click installs, after local setup: [Claude Desktop extension (.mcpb)](https://github.com/vmware-skills/VMware-Pilot/releases/download/v2.5.1/vmware-pilot-2.5.1.mcpb) · [Install in VS Code](https://insiders.vscode.dev/redirect/mcp/install?name=vmware-pilot&config=%7B%22type%22%3A%22stdio%22%2C%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22--from%22%2C%22vmware-pilot%3D%3D2.5.1%22%2C%22vmware-pilot-mcp%22%5D%7D). Both run the same pinned 2.5.1 server. The desktop extension starts with read-only tools; change *Tools to offer* to `all` for writes.
+One-click installs, after local setup: [Claude Desktop extension (.mcpb)](https://github.com/vmware-skills/VMware-Pilot/releases/download/v2.6.0/vmware-pilot-2.6.0.mcpb) · [Install in VS Code](https://insiders.vscode.dev/redirect/mcp/install?name=vmware-pilot&config=%7B%22type%22%3A%22stdio%22%2C%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22--from%22%2C%22vmware-pilot%3D%3D2.6.0%22%2C%22vmware-pilot-mcp%22%5D%7D). Both run the same pinned 2.6.0 server. The desktop extension starts with read-only tools; change *Tools to offer* to `all` for writes.
 
 For agent-host installation, use the [setup guide](https://github.com/vmware-skills/VMware-Pilot/blob/main/skills/vmware-pilot/references/setup-guide.md) and [Cursor, Codex, Gemini CLI, Cline and local-model examples](https://github.com/vmware-skills/marketplace/blob/main/docs/agent-hosts.md).
 
