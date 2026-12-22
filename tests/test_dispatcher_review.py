@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import os
 import stat
 import sys
 import textwrap
@@ -11,7 +12,6 @@ from typing import Any
 import pytest
 
 from tests._stdio_fixture import use_python_launcher
-
 from vmware_pilot import dispatcher as dispatcher_mod
 from vmware_pilot.dispatcher import DispatchRefusedError, StdioDispatcher
 from vmware_pilot.executor import StepEffectUnknownError, WorkflowExecutor
@@ -392,17 +392,23 @@ def test_the_handed_out_refusal_gives_advice_that_can_be_followed(tmp_path):
 
 
 @pytest.mark.unit
-def test_a_relative_path_entry_does_not_hide_a_real_install(tmp_path, monkeypatch):
-    """L-3: PATH='rel:/abs' with the binary in both used to be refused."""
+@pytest.mark.parametrize("platform,path_separator", [("linux", ":"), ("win32", ";")])
+def test_a_relative_path_entry_does_not_hide_a_real_install(
+    tmp_path, monkeypatch, platform, path_separator
+):
+    """L-3: relative PATH entries must not hide an absolute installation."""
+    monkeypatch.setattr(dispatcher_mod.sys, "platform", platform)
+    monkeypatch.setattr(dispatcher_mod.os, "pathsep", path_separator)
+    entry = "vmware-monitor-mcp.exe" if platform == "win32" else "vmware-monitor-mcp"
     for d in ("rel", "abs"):
         (tmp_path / d).mkdir()
-        f = tmp_path / d / "vmware-monitor-mcp"
+        f = tmp_path / d / entry
         f.write_text("#!/bin/sh\n", encoding="utf-8")
         f.chmod(0o755)
     monkeypatch.chdir(tmp_path)
-    monkeypatch.setenv("PATH", "rel" + ":" + str(tmp_path / "abs"))
+    monkeypatch.setenv("PATH", os.pathsep.join(("rel", str(tmp_path / "abs"))))
     monkeypatch.setattr(dispatcher_mod, "_interpreter_bin", lambda: tmp_path / "nowhere")
-    assert dispatcher_mod.resolve_command("monitor") == str(tmp_path / "abs" / "vmware-monitor-mcp")
+    assert dispatcher_mod.resolve_command("monitor") == str(tmp_path / "abs" / entry)
 
 
 @pytest.mark.unit
