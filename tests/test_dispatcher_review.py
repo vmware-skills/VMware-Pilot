@@ -392,7 +392,10 @@ def test_the_handed_out_refusal_gives_advice_that_can_be_followed(tmp_path):
 
 
 @pytest.mark.unit
-@pytest.mark.parametrize("platform,path_separator", [("linux", ":"), ("win32", ";")])
+@pytest.mark.parametrize(
+    "platform,path_separator",
+    [(sys.platform, os.pathsep)] + ([("win32", ";")] if sys.platform != "win32" else []),
+)
 def test_a_relative_path_entry_does_not_hide_a_real_install(
     tmp_path, monkeypatch, platform, path_separator
 ):
