@@ -1611,6 +1611,23 @@
     "violation_id"
    ]
   },
+  "get_security_posture_report": {
+   "properties": [
+    "asset_ids",
+    "before_snapshot_id",
+    "context_evidence",
+    "evaluated_at",
+    "max_age_hours",
+    "snapshot_id",
+    "source_reports",
+    "target"
+   ],
+   "required": [
+    "asset_ids",
+    "snapshot_id",
+    "target"
+   ]
+  },
   "list_baselines": {
    "properties": [],
    "required": []

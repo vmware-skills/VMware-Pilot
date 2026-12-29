@@ -64,14 +64,14 @@ numbers matter here, and they are not the same thing:
 | vmware-storage | `vmware-storage` | 16 | 5 | Datastores, per-VM usage, iSCSI, vSAN, FC multipath |
 | vmware-avi | `vmware-avi` | 28 | 13 | AVI load balancing, pool members, AKO K8s ops |
 | vmware-debug | `vmware-debug` | 14 | 5 | Incident correlation, evidence-graded cases |
-| vmware-harden | `vmware-harden` | 8 | 5 | Compliance baselines, violations, drift |
+| vmware-harden | `vmware-harden` | 9 | 5 | Compliance baselines, violations, drift |
 | vmware-log-insight | `vmware-log-insight` | 7 | 4 | Log search, aggregation, alerts |
 | vmware-privateai | `vmware-privateai` | 20 | 5 | GPU hosts, vGPU profiles, utilisation |
 | vmware-vdi | `vmware-vdi` | 27 | 9 | Horizon pools, sessions, machines, images |
 
 | vmware-network-insight | `vmware-network-insight` | 9 | 9 | Beta: traffic/application/problem evidence; appliance validation pending |
 
-**Totals**: 359 tools across the 14 companion skills; the design catalog covers 110 of them
+**Totals**: 360 tools across the 14 companion skills; the design catalog covers 110 of them
 across all 14. Pilot adds 13 orchestration tools of its own. The counts are checked against
 the companion snapshot by `tests/eval/regression/test_catalog_covers_the_family.py`.
 
